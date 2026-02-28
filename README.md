@@ -471,3 +471,59 @@ Run it: python `3_final.py`
 3. **Rate limiting** -- Gemini free tier is 20 RPM. If hit, wait 60 seconds
 4. **Tool calls not working** -- Make sure you're using `llm_with_tools`, not `llm`
 5. **Empty responses** -- Some Gemini models return tool calls without content. The ReAct loop handles this
+
+---
+
+## New Modular Application (Production Version)
+
+The workshop files (`0_verify.py`, `1_basic.py`, `2_tools.py`, `3_final.py`) demonstrate step-by-step learning. The production-ready version uses a modular architecture:
+
+### Project Structure
+
+```
+ai-interviewer/
+├── main.py              # Main entry point with colored CLI UI
+├── config/
+│   └── __init__.py      # Question banks, job requirements, model config
+├── graph/
+│   └── __init__.py      # LangGraph nodes and builder
+├── state/
+│   └── __init__.py      # InterviewState TypedDict definition
+├── tools/
+│   └── __init__.py      # Interview tools (questions, evaluation)
+├── .env                 # Environment variables (API key)
+└── .gitignore           # Git ignore rules
+```
+
+### Features
+
+- **6 Role-Specific Question Banks**: Backend, Frontend, Data Scientist, DevOps, Full Stack, Python Developer
+- **8 Technical Questions Per Role**: Comprehensive interview questions
+- **Improved Response Evaluation**: Keyword-based analysis for substantive answers
+- **Enhanced CLI UI**: Colored terminal output, input sanitization, help commands
+- **Persistent Memory**: Conversation state saved between sessions
+
+### Running the Modular Application
+
+```bash
+# Set your API key (if not using .env file)
+export GOOGLE_API_KEY="your-key-here"  # On Windows: set GOOGLE_API_KEY=your-key-here
+
+# Run the application
+python main.py
+```
+
+### Available Commands (during interview)
+
+- `quit` / `exit` / `q` - End the interview
+- `help` / `h` / `?` - Show help message
+- `roles` - Show available roles
+- `clear` / `cls` - Clear the screen
+
+### Configuration
+
+Edit `config/__init__.py` to customize:
+- `QUESTION_BANKS` - Add or modify interview questions per role
+- `JOB_REQUIREMENTS` - Update job requirements per role
+- `MODEL_CONFIG` - Change model (e.g., `gemini-2.5-flash`, `gemini-2.0-flash`)
+- `APP_CONFIG` - Default name, role, input length limits
